@@ -1,43 +1,8 @@
-
 <script>
-(function() {
-  var ns = document.createElement('script');
-  ns.src = 'https://chatapps-qa-a.netomi.com/app/script.js';
-  ns.async = true;
-  ns.setAttribute('enableEventQueue', 'true');
-
-  var s = document.getElementsByTagName('script')[0] || document.body;
-  s.parentNode.insertBefore(ns, s);
-
-  ns.onload = function () {
-    console.log("Widget script loaded");
-
-    if (window.NETOMI_WEB_WIDGET) {
-
-      // Initialize widget
-      window.NETOMI_WEB_WIDGET.init(() => {
-        console.log("Widget initialized");
-      });
-
-      // Initialization error handler
-      Netomi.chat.onInitError(function (error) {
-        console.log(
-          error.exceptionCode,
-          error.statusCode,
-          error.statusMessage
-        );
-      });
-
-      // Chat error handler
-      Netomi.chat.onError(function (error) {
-        console.log(
-          error.event_sub_type,
-          error.exceptionCode,
-          error.statusMessage
-        );
-      });
-
-    }
-  };
-})();
+  (function() {
+    var ns = document.createElement(‘script’);
+    ns.src = (’https://chatapps-qa.netomi.com/app/script.js');ns.type = ‘text/javascript’; ns.async = true;
+    ns.setAttribute(‘botRefId’, ‘0cfeab10-e27d-4ae7-9e69-b8e749bd9929’);
+    var s = document.getElementsByTagName(‘script’)[0];s.parentNode.insertBefore(ns, s);
+    ns.onload = function () {window.Netomi.chat.init(() => {/* add publish events here */})}})();
 </script>
